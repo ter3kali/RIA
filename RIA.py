@@ -17,6 +17,7 @@ light_blue = "\033[1;34m"
 purple = "\033[1;35m"
 end = "\033[0m"
 
+Default_model = 3
 
 def print_response(response):
     #print("AI: ", end="", flush=True)

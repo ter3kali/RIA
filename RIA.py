@@ -137,7 +137,8 @@ def main(login_successful):
                 "[1]  Change default model",
                 "[2]  Start chatting",
                 "[3]  Change password",
-                "[4]  Exit",
+                "[4]  Show available models",
+                "[5]  Exit",
             ])
             options = input(prompt(user))
             if options == "1":
@@ -161,6 +162,8 @@ def main(login_successful):
             elif options == "3":
                 change_password()
             elif options == "4":
+                engine.show_models()
+            elif options == "5":
                 status("Goodbye!", green, "✔")
                 exit()
             else:

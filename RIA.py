@@ -31,6 +31,13 @@ except NameError:
     print(f"{red}Error occurred while loading default model. Switching to default model 3.{end}")
     Default_model = 3
 
+def print_response(response):
+    #print("AI: ", end="", flush=True)
+    for char in response:
+        print(char, end="", flush=True)
+        time.sleep(0.1)
+    print("\n")
+
 """Terminal Design"""
 WIDTH = 40
 
@@ -45,31 +52,24 @@ def show_banner():
     ]
     print()
     for line in logo:
-        print(f"{light_blue}{line.center(WIDTH)}{end}")
-    print(f"{bold}{'Redesigned EMLII-Intelligence Assistant'.center(WIDTH)}{end}")
-    print(f"{ash}{'─' * WIDTH}{end}")
+        print_response(f"{light_blue}{line.center(WIDTH)}{end}")
+    print_response(f"{bold}{'Redesigned EMLII-Intelligence Assistant'.center(WIDTH)}{end}")
+    print_response(f"{ash}{'─' * WIDTH}{end}")
 
 def show_box(title, lines):
     inner = WIDTH - 2
-    print(f"\n{purple}╭{'─' * inner}╮{end}")
-    print(f"{purple}│{end}{bold}{title.center(inner)}{end}{purple}│{end}")
-    print(f"{purple}├{'─' * inner}┤{end}")
+    print_response(f"\n{purple}╭{'─' * inner}╮{end}")
+    print_response(f"{purple}│{end}{bold}{title.center(inner)}{end}{purple}│{end}")
+    print_response(f"{purple}├{'─' * inner}┤{end}")
     for line in lines:
-        print(f"{purple}│{end}  {line.ljust(inner - 2)}{purple}│{end}")
-    print(f"{purple}╰{'─' * inner}╯{end}")
+        print_response(f"{purple}│{end}  {line.ljust(inner - 2)}{purple}│{end}")
+    print_response(f"{purple}╰{'─' * inner}╯{end}")
 
 def status(message, color, icon):
     print_response(f"\n{color}{icon} {message}{end}")
 
 def prompt(user):
     return f"\n{green}{user}{end} {light_blue}❯{end} "
-
-def print_response(response):
-    #print("AI: ", end="", flush=True)
-    for char in response:
-        print(char, end="", flush=True)
-        time.sleep(0.1)
-    print("\n")
 
 try:
     with open("password.txt") as f:

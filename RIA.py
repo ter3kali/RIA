@@ -36,7 +36,7 @@ def print_response(response):
     for char in response:
         print(char, end="", flush=True)
         time.sleep(0.1)
-    print("\n")
+    #print("\n")
 
 """Terminal Design"""
 WIDTH = 40
@@ -52,21 +52,22 @@ def show_banner():
     ]
     print()
     for line in logo:
-        print_response(f"{light_blue}{line.center(WIDTH)}{end}")
-    print_response(f"{bold}{'Redesigned EMLII-Intelligence Assistant'.center(WIDTH)}{end}")
-    print_response(f"{ash}{'─' * WIDTH}{end}")
+        print(f"{light_blue}{line.center(WIDTH)}{end}")
+    print_response(f"{ash}{'─' * WIDTH}{end}\n")
+    print_response(f"{bold}{'Redesigned EMLII-Intelligence Assistant'.center(WIDTH)}{end}\n")
+    print_response(f"{ash}{'─' * WIDTH}{end}\n")
 
 def show_box(title, lines):
     inner = WIDTH - 2
-    print_response(f"\n{purple}╭{'─' * inner}╮{end}")
-    print_response(f"{purple}│{end}{bold}{title.center(inner)}{end}{purple}│{end}")
-    print_response(f"{purple}├{'─' * inner}┤{end}")
+    print_response(f"\n\n{purple}╭{'─' * inner}╮{end}\n")
+    print_response(f"{purple}│{end}{bold}{title.center(inner)}{end}{purple}│{end}\n")
+    print_response(f"{purple}├{'─' * inner}┤{end}\n")
     for line in lines:
-        print_response(f"{purple}│{end}  {line.ljust(inner - 2)}{purple}│{end}")
-    print_response(f"{purple}╰{'─' * inner}╯{end}")
+        print_response(f"{purple}│{end}  {line.ljust(inner - 2)}{purple}│{end}\n")
+    print_response(f"{purple}╰{'─' * inner}╯{end}\n")
 
 def status(message, color, icon):
-    print_response(f"\n{color}{icon} {message}{end}")
+    print_response(f"\n{color}{icon} {message}{end}\n")
 
 def prompt(user):
     return f"\n{green}{user}{end} {light_blue}❯{end} "

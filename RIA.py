@@ -4,7 +4,7 @@ Redesigned EMLII-Intelligence Assistant
 """
 
 import engine, time, hashlib, json
-
+from getpass import getpass
 
 """Color Codes"""
 red = "\033[1;31m"
@@ -21,8 +21,9 @@ try:
     with open("config.json") as f:
         config = json.load(f)
 except FileNotFoundError:
+    config = {"default_model": 3}
     with open("config.json", "w") as f:
-        json.dump({"default_model": 3}, f)
+        json.dump(config, f)
 
 try:
     Default_model = config.get("default_model", 3)
@@ -45,7 +46,7 @@ except FileNotFoundError:
 
 if stored_password is None:
     print_response(f"{bold}{light_blue}Welcome to RIA - Redesigned EMLII-Intelligence Assistant{end}")
-    password = input("Set a new password: ")
+    password = getpass("Set a new password: ")
     hashed_password = hashlib.sha256(password.encode()).hexdigest()
     with open("password.txt", "w") as f:
         f.write(hashed_password)
@@ -71,7 +72,7 @@ def change_default_model(new_model_number):
 def login():
     print_response(f"{bold}{light_blue}Welcome to RIA - Redesigned EMLII-Intelligence Assistant{end}")
     username = input("\nEnter your username: ")
-    password = input("Enter your password: ")
+    password = getpass("Enter your password: ")
     hashed_password = hashlib.sha256(password.encode()).hexdigest()
     # Here you can implement your authentication logic
     if hashed_password == stored_password:
@@ -85,7 +86,7 @@ def login():
         return [False]
 
 def change_password():
-    new_password = input("Enter your new password: ")
+    new_password = getpass("Enter your new password: ")
     hashed_new_password = hashlib.sha256(new_password.encode()).hexdigest()
     with open("password.txt", "w") as f:
         f.write(hashed_new_password)

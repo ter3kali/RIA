@@ -44,12 +44,12 @@ except FileNotFoundError:
     stored_password = None
 
 if stored_password is None:
-    print(f"{bold}{light_blue}Welcome to RIA - Redesigned EMLII-Intelligence Assistant{end}")
+    print_response(f"{bold}{light_blue}Welcome to RIA - Redesigned EMLII-Intelligence Assistant{end}")
     password = input("Set a new password: ")
     hashed_password = hashlib.sha256(password.encode()).hexdigest()
     with open("password.txt", "w") as f:
         f.write(hashed_password)
-    print("Password set successfully. Please restart the program.")
+    print_response(f"{green}Password set successfully. Please restart the program.{end}")
     exit()
 
 def chat_with_model(chat, model_number):
@@ -69,8 +69,8 @@ def change_default_model(new_model_number):
     print(f"{green}Default model changed to Model_{new_model_number}.{end}")
 
 def login():
-    print(f"{bold}{light_blue}Welcome to RIA - Redesigned EMLII-Intelligence Assistant{end}")
-    username = input("Enter your username: ")
+    print_response(f"{bold}{light_blue}Welcome to RIA - Redesigned EMLII-Intelligence Assistant{end}")
+    username = input("\n\nEnter your username: ")
     password = input("Enter your password: ")
     hashed_password = hashlib.sha256(password.encode()).hexdigest()
     # Here you can implement your authentication logic
@@ -94,8 +94,8 @@ def change_password():
 def main(login_successful):
     if login_successful[0] == True:
         user = login_successful[1]
-        print(f"{green}[ Login successful! ]{end}")
-        options = input(f"\n1. Change Default Model\n2. Start Chatting\n3.Change Password\n4. Exit\n\n{user}> ")
+        print_response(f"\n{green}[ Login successful! ]{end}")
+        options = input(f"\n{bold}{'-'*50}\n1. Change Default Model\n2. Start Chatting\n3. Change Password\n4. Exit\n{'-'*50}\n\n{user}> ")
         if options == "1":
             new_model_number = int(input("Enter the new default model number: "))
             change_default_model(new_model_number)
@@ -103,7 +103,7 @@ def main(login_successful):
             while True:
                 chat = input(f"\n{user}> ")
                 if chat.lower() == "exit":
-                    print(f"{green}Exiting the chat. Goodbye!{end}")
+                    print_response(f"{green}Exiting the chat. Goodbye!{end}")
                     break
                 elif chat.lower() == "change model":
                     new_model_number = int(input("Enter the new model number: "))
@@ -113,12 +113,12 @@ def main(login_successful):
         elif options == "3":
             change_password()
         elif options == "4":
-            print(f"{green}Exiting the program. Goodbye!{end}")
+            print_response(f"{green}Exiting the program. Goodbye!{end}")
             exit()
         else:
-            print(f"{red}Invalid option. Please try again.{end}")
+            print_response(f"{red}Invalid option. Please try again.{end}")
     else:
-        print(f"{red}Login failed. Please try again.{end}")
+        print_response(f"{red}Login failed. Please try again.{end}")
 
 login_successful = login()
 main(login_successful)

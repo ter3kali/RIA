@@ -7,7 +7,7 @@ import engine, time, hashlib
 
 
 """Color Codes"""
-Red = "\033[1;31m"
+red = "\033[1;31m"
 orange = "\033[1;33m"
 green = "\033[1;32m"
 yellow = "\033[1;33m"
@@ -25,4 +25,41 @@ def print_response(response):
         time.sleep(0.1)
     print("\n")
 
-engine.show_models()
+try:
+    with open("password.txt") as f:
+        stored_password = f.read()
+except FileNotFoundError:
+    stored_password = None
+
+if stored_password is None:
+    print(f"{bold}{light_blue}Welcome to RIA - Redesigned EMLII-Intelligence Assistant{end}")
+    password = input("Set a new password: ")
+    hashed_password = hashlib.sha256(password.encode()).hexdigest()
+    with open("password.txt", "w") as f:
+        f.write(hashed_password)
+    print("Password set successfully. Please restart the program.")
+    exit()
+
+def chat_with_model(chat, model_number):
+    response = engine.use_model(chat, model_number)
+    print_response(response)
+
+def login():
+    print(f"{bold}{light_blue}Welcome to RIA - Redesigned EMLII-Intelligence Assistant{end}")
+    username = input("Enter your username: ")
+    password = input("Enter your password: ")
+    hashed_password = hashlib.sha256(password.encode()).hexdigest()
+    # Here you can implement your authentication logic
+    return True
+
+def main(login_successful):
+    if login_successful:
+        print(f"{green}Login successful!{end}")
+        while True:
+            chat = input(f"\nYou: ")
+            model_number = input("Enter model number: ")
+            chat_with_model(chat, model_number)
+    else:
+        print(f"{red}Login failed. Please try again.{end}")
+
+login_successful = login()

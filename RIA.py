@@ -36,7 +36,6 @@ def print_response(response):
     for char in response:
         print(char, end="", flush=True)
         time.sleep(0.1)
-    print("\n")
 
 """Terminal Design"""
 WIDTH = 40

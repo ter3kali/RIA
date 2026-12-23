@@ -84,14 +84,39 @@ def login():
     else:
         return False
 
+def change_password():
+    new_password = input("Enter your new password: ")
+    hashed_new_password = hashlib.sha256(new_password.encode()).hexdigest()
+    with open("password.txt", "w") as f:
+        f.write(hashed_new_password)
+    print_response(f"{green}Password changed successfully.{end}")
+
 def main(login_successful):
     if login_successful[0] == True:
         user = login_successful[1]
-        print(f"{green}Login successful!{end}")
-        while True:
-            chat = input(f"\n{user}: ")
-            model_number = Default_model  # You can change this to allow user input for model selection
-            chat_with_model(chat, model_number)
+        print(f"{green}[ Login successful! ]{end}")
+        options = input(f"\n1. Change Default Model\n2. Start Chatting\n3.Change Password\n4. Exit\n\n{user}> ")
+        if options == "1":
+            new_model_number = int(input("Enter the new default model number: "))
+            change_default_model(new_model_number)
+        elif options == "2":
+            while True:
+                chat = input(f"\n{user}> ")
+                if chat.lower() == "exit":
+                    print(f"{green}Exiting the chat. Goodbye!{end}")
+                    break
+                elif chat.lower() == "change model":
+                    new_model_number = int(input("Enter the new model number: "))
+                    change_default_model(new_model_number)
+                else:
+                    chat_with_model(chat, Default_model)
+        elif options == "3":
+            change_password()
+        elif options == "4":
+            print(f"{green}Exiting the program. Goodbye!{end}")
+            exit()
+        else:
+            print(f"{red}Invalid option. Please try again.{end}")
     else:
         print(f"{red}Login failed. Please try again.{end}")
 

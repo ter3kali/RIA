@@ -93,36 +93,35 @@ def change_password():
     print_response(f"{green}Password changed successfully.{end}")
 
 def main(login_successful):
-    if login_successful[0] == True:
-        user = login_successful[1]
-        print_response(f"\n{green}[ Login successful! ]{end}")
-        options = input(f"\n{bold}{'-'*50}\n1. Change Default Model\n2. Start Chatting\n3. Change Password\n4. Exit\n{'-'*50}\n\n{user}> ")
-        if options == "1":
-            new_model_number = int(input("Enter the new default model number: "))
-            change_default_model(new_model_number)
-        elif options == "2":
-            while True:
-                chat = input(f"\n{user}> ")
-                if chat.lower() == "exit" or chat.lower() == "quit" or chat.lower() == "q":
-                    print_response(f"{green}Exiting the chat. Goodbye!{end}")
-                    break
-                elif chat.lower() == "change model" or chat.lower() == "cm":
-                    new_model_number = int(input("Enter the new model number: "))
-                    change_default_model(new_model_number)
-                else:
-                    chat_with_model(chat, Default_model)
-        elif options == "3":
-            change_password()
-        elif options == "4":
-            print_response(f"{green}Exiting the program. Goodbye!{end}")
-            exit()
+    while True:
+        if login_successful[0] == True:
+            user = login_successful[1]
+            print_response(f"\n{green}[ Login successful! ]{end}")
+            options = input(f"\n{bold}{'-'*50}\n1. Change Default Model\n2. Start Chatting\n3. Change Password\n4. Exit\n{'-'*50}\n\n{user}> ")
+            if options == "1":
+                new_model_number = int(input("Enter the new default model number: "))
+                change_default_model(new_model_number)
+            elif options == "2":
+                while True:
+                    chat = input(f"\n{user}> ")
+                    if chat.lower() == "exit" or chat.lower() == "quit" or chat.lower() == "q":
+                        print_response(f"{green}Exiting the chat. Goodbye!{end}")
+                        break
+                    elif chat.lower() == "change model" or chat.lower() == "cm":
+                        new_model_number = int(input("Enter the new model number: "))
+                        change_default_model(new_model_number)
+                    else:
+                        chat_with_model(chat, Default_model)
+            elif options == "3":
+                change_password()
+            elif options == "4":
+                print_response(f"{green}Exiting the program. Goodbye!{end}")
+                exit()
+            else:
+                print_response(f"{red}Invalid option. Please try again.{end}")
         else:
-            print_response(f"{red}Invalid option. Please try again.{end}")
-    else:
-        print_response(f"{red}Login failed. Please try again.{end}")
-        retry = login()
-        if retry[0] == True:
-            main(retry)
+            print_response(f"{red}Login failed. Please try again.{end}")
+            login_successful = login()
 
 login_successful = login()
 main(login_successful)

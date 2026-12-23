@@ -66,7 +66,10 @@ def login():
     password = input("Enter your password: ")
     hashed_password = hashlib.sha256(password.encode()).hexdigest()
     # Here you can implement your authentication logic
-    return True
+    if hashed_password == stored_password:
+        return True
+    else:
+        return False
 
 def main(login_successful):
     if login_successful:

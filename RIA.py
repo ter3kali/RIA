@@ -75,15 +75,21 @@ def login():
     hashed_password = hashlib.sha256(password.encode()).hexdigest()
     # Here you can implement your authentication logic
     if hashed_password == stored_password:
-        return True
+        val = True
+        user = username
+        user_val = []
+        user_val.append(val)
+        user_val.append(user)
+        return user_val
     else:
         return False
 
 def main(login_successful):
-    if login_successful:
+    if login_successful[0] == True:
+        user = login_successful[1]
         print(f"{green}Login successful!{end}")
         while True:
-            chat = input(f"\nYou: ")
+            chat = input(f"\n{user}: ")
             model_number = Default_model  # You can change this to allow user input for model selection
             chat_with_model(chat, model_number)
     else:

@@ -3,7 +3,7 @@ RIA  Continuation After EMLII
 Redesigned EMLII-Intelligence Assistant
 """
 
-import engine, time, hashlib
+import engine, time, hashlib, json
 
 
 """Color Codes"""
@@ -17,7 +17,14 @@ light_blue = "\033[1;34m"
 purple = "\033[1;35m"
 end = "\033[0m"
 
-Default_model = 3
+try:
+    with open("config.json") as f:
+        config = json.load(f)
+except FileNotFoundError:
+    with open("config.json", "w") as f:
+        json.dump({"default_model": 3}, f)
+
+Default_model = config.get("default_model", 3)
 
 def print_response(response):
     #print("AI: ", end="", flush=True)
@@ -44,6 +51,14 @@ if stored_password is None:
 def chat_with_model(chat, model_number):
     response = engine.use_model(chat, model_number)
     print_response(response)
+
+def change_default_model(new_model_number):
+    global Default_model
+    Default_model = new_model_number
+    config["default_model"] = new_model_number
+    with open("config.json", "w") as f:
+        json.dump(config, f)
+    print(f"{green}Default model changed to Model_{new_model_number}.{end}")
 
 def login():
     print(f"{bold}{light_blue}Welcome to RIA - Redesigned EMLII-Intelligence Assistant{end}")

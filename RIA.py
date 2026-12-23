@@ -58,7 +58,7 @@ def main(login_successful):
         print(f"{green}Login successful!{end}")
         while True:
             chat = input(f"\nYou: ")
-            model_number = input("Enter model number: ")
+            model_number = Default_model  # You can change this to allow user input for model selection
             chat_with_model(chat, model_number)
     else:
         print(f"{red}Login failed. Please try again.{end}")

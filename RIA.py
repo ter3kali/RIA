@@ -66,7 +66,7 @@ def change_default_model(new_model_number):
     config["default_model"] = new_model_number
     with open("config.json", "w") as f:
         json.dump(config, f)
-    print(f"{green}Default model changed to Model_{new_model_number}.{end}")
+    print_response(f"{green}Default model changed to Model_{new_model_number}.{end}")
 
 def login():
     print_response(f"{bold}{light_blue}Welcome to RIA - Redesigned EMLII-Intelligence Assistant{end}")
@@ -102,10 +102,10 @@ def main(login_successful):
         elif options == "2":
             while True:
                 chat = input(f"\n{user}> ")
-                if chat.lower() == "exit":
+                if chat.lower() == "exit" or chat.lower() == "quit" or chat.lower() == "q":
                     print_response(f"{green}Exiting the chat. Goodbye!{end}")
                     break
-                elif chat.lower() == "change model":
+                elif chat.lower() == "change model" or chat.lower() == "cm":
                     new_model_number = int(input("Enter the new model number: "))
                     change_default_model(new_model_number)
                 else:

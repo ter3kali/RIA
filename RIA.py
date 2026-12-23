@@ -31,6 +31,39 @@ except NameError:
     print(f"{red}Error occurred while loading default model. Switching to default model 3.{end}")
     Default_model = 3
 
+"""Terminal Design"""
+WIDTH = 40
+
+def show_banner():
+    logo = [
+        "██████╗ ██╗ █████╗ ",
+        "██╔══██╗██║██╔══██╗",
+        "██████╔╝██║███████║",
+        "██╔══██╗██║██╔══██║",
+        "██║  ██║██║██║  ██║",
+        "╚═╝  ╚═╝╚═╝╚═╝  ╚═╝",
+    ]
+    print()
+    for line in logo:
+        print(f"{light_blue}{line.center(WIDTH)}{end}")
+    print(f"{bold}{'Redesigned EMLII-Intelligence Assistant'.center(WIDTH)}{end}")
+    print(f"{ash}{'─' * WIDTH}{end}")
+
+def show_box(title, lines):
+    inner = WIDTH - 2
+    print(f"\n{purple}╭{'─' * inner}╮{end}")
+    print(f"{purple}│{end}{bold}{title.center(inner)}{end}{purple}│{end}")
+    print(f"{purple}├{'─' * inner}┤{end}")
+    for line in lines:
+        print(f"{purple}│{end}  {line.ljust(inner - 2)}{purple}│{end}")
+    print(f"{purple}╰{'─' * inner}╯{end}")
+
+def status(message, color, icon):
+    print(f"\n{color}{icon} {message}{end}")
+
+def prompt(user):
+    return f"\n{green}{user}{end} {light_blue}❯{end} "
+
 def print_response(response):
     #print("AI: ", end="", flush=True)
     for char in response:
@@ -45,12 +78,12 @@ except FileNotFoundError:
     stored_password = None
 
 if stored_password is None:
-    print_response(f"{bold}{light_blue}Welcome to RIA - Redesigned EMLII-Intelligence Assistant{end}")
-    password = getpass("Set a new password: ")
+    show_banner()
+    password = getpass(f"\n{light_blue}Set a new password ❯{end} ")
     hashed_password = hashlib.sha256(password.encode()).hexdigest()
     with open("password.txt", "w") as f:
         f.write(hashed_password)
-    print_response(f"{green}Password set successfully. Please restart the program.{end}")
+    status("Password set. Please restart the program.", green, "✔")
     exit()
 
 def chat_with_model(chat, model_number):
@@ -58,7 +91,9 @@ def chat_with_model(chat, model_number):
         pass
     else:
         return 'Invalid model number. Please enter a positive integer.'
+    print(f"{ash}thinking...{end}", end="", flush=True)
     response = engine.use_model(chat, model_number)
+    print(f"\r\033[K\n{purple}{bold}RIA ❯{end} ", end="")
     print_response(response)
 
 def change_default_model(new_model_number):
@@ -67,12 +102,12 @@ def change_default_model(new_model_number):
     config["default_model"] = new_model_number
     with open("config.json", "w") as f:
         json.dump(config, f)
-    print_response(f"{green}Default model changed to Model_{new_model_number}.{end}")
+    status(f"Default model changed to Model_{new_model_number}.", green, "✔")
 
 def login():
-    print_response(f"{bold}{light_blue}Welcome to RIA - Redesigned EMLII-Intelligence Assistant{end}")
-    username = input("\nEnter your username: ")
-    password = getpass("Enter your password: ")
+    show_banner()
+    username = input(f"\n{light_blue}Username ❯{end} ")
+    password = getpass(f"{light_blue}Password ❯{end} ")
     hashed_password = hashlib.sha256(password.encode()).hexdigest()
     # Here you can implement your authentication logic
     if hashed_password == stored_password:
@@ -86,42 +121,53 @@ def login():
         return [False]
 
 def change_password():
-    new_password = getpass("Enter your new password: ")
+    new_password = getpass(f"\n{light_blue}New password ❯{end} ")
     hashed_new_password = hashlib.sha256(new_password.encode()).hexdigest()
     with open("password.txt", "w") as f:
         f.write(hashed_new_password)
-    print_response(f"{green}Password changed successfully.{end}")
+    status("Password changed successfully.", green, "✔")
 
 def main(login_successful):
     while True:
         if login_successful[0] == True:
             user = login_successful[1]
-            print_response(f"\n{green}[ Login successful! ]{end}")
-            options = input(f"\n{bold}{'-'*50}\n1. Change Default Model\n2. Start Chatting\n3. Change Password\n4. Exit\n{'-'*50}\n\n{user}> ")
+            status("Login successful!", green, "✔")
+            show_box("MAIN MENU", [
+                "[1]  Change default model",
+                "[2]  Start chatting",
+                "[3]  Change password",
+                "[4]  Exit",
+            ])
+            options = input(prompt(user))
             if options == "1":
-                new_model_number = int(input("Enter the new default model number: "))
+                new_model_number = int(input(f"\n{yellow}New default model number ❯{end} "))
                 change_default_model(new_model_number)
             elif options == "2":
+                show_box("CHAT", [
+                    "cm  change model",
+                    "q   back to menu",
+                ])
                 while True:
-                    chat = input(f"\n{user}> ")
+                    chat = input(prompt(user))
                     if chat.lower() == "exit" or chat.lower() == "quit" or chat.lower() == "q":
-                        print_response(f"{green}Exiting the chat. Goodbye!{end}")
+                        status("Leaving chat.", yellow, "←")
                         break
                     elif chat.lower() == "change model" or chat.lower() == "cm":
-                        new_model_number = int(input("Enter the new model number: "))
+                        new_model_number = int(input(f"\n{yellow}New model number ❯{end} "))
                         change_default_model(new_model_number)
                     else:
                         chat_with_model(chat, Default_model)
             elif options == "3":
                 change_password()
             elif options == "4":
-                print_response(f"{green}Exiting the program. Goodbye!{end}")
+                status("Goodbye!", green, "✔")
                 exit()
             else:
-                print_response(f"{red}Invalid option. Please try again.{end}")
+                status("Invalid option. Please try again.", red, "✘")
         else:
-            print_response(f"{red}Login failed. Please try again.{end}")
+            status("Login failed. Please try again.", red, "✘")
             login_successful = login()
 
+print("\033[2J\033[H", end="")
 login_successful = login()
 main(login_successful)

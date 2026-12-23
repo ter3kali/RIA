@@ -24,7 +24,11 @@ except FileNotFoundError:
     with open("config.json", "w") as f:
         json.dump({"default_model": 3}, f)
 
-Default_model = config.get("default_model", 3)
+try:
+    Default_model = config.get("default_model", 3)
+except NameError:
+    print(f"{red}Error occurred while loading default model. Switching to default model 3.{end}")
+    Default_model = 3
 
 def print_response(response):
     #print("AI: ", end="", flush=True)
@@ -49,6 +53,10 @@ if stored_password is None:
     exit()
 
 def chat_with_model(chat, model_number):
+    if model_number > 0:
+        pass
+    else:
+        return 'Invalid model number. Please enter a positive integer.'
     response = engine.use_model(chat, model_number)
     print_response(response)
 

@@ -19,14 +19,17 @@ def show_models():
 def use_model(chat, model_number):
     if ollama is None:
         return "Ollama is unavailable. Install the 'ollama' Python package to use models."
-    while True:
-        try:
-            selected_model = ollama.list().models[int(model_number) - 1].model
-            break
-        except IndexError:
-            raise IndexError("Invalid model number. Please try again.")
-        except ValueError:
-            raise ValueError("Invalid input. Please enter a valid model number.")
+    
+    if model_number <= 0:
+        return 'Invalid model number. Please enter a positive integer.'
+    
+    try:
+        selected_model = ollama.list().models[int(model_number) - 1].model
+    except IndexError:
+        raise IndexError("Invalid model number. Please try again.")
+    except ValueError:
+        raise ValueError("Invalid input. Please enter a valid model number.")
+    
     r = ollama.generate(model=selected_model, prompt=chat)
     return f"{r.response}"
 

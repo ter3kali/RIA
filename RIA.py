@@ -59,7 +59,7 @@ def show_box(title, lines):
     print(f"{purple}╰{'─' * inner}╯{end}")
 
 def status(message, color, icon):
-    print(f"\n{color}{icon} {message}{end}")
+    print_response(f"\n{color}{icon} {message}{end}")
 
 def prompt(user):
     return f"\n{green}{user}{end} {light_blue}❯{end} "

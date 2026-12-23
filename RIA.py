@@ -63,3 +63,4 @@ def main(login_successful):
         print(f"{red}Login failed. Please try again.{end}")
 
 login_successful = login()
+main(login_successful)

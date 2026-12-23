@@ -70,7 +70,7 @@ def change_default_model(new_model_number):
 
 def login():
     print_response(f"{bold}{light_blue}Welcome to RIA - Redesigned EMLII-Intelligence Assistant{end}")
-    username = input("\n\nEnter your username: ")
+    username = input("\nEnter your username: ")
     password = input("Enter your password: ")
     hashed_password = hashlib.sha256(password.encode()).hexdigest()
     # Here you can implement your authentication logic
@@ -82,7 +82,7 @@ def login():
         user_val.append(user)
         return user_val
     else:
-        return False
+        return [False]
 
 def change_password():
     new_password = input("Enter your new password: ")
@@ -119,6 +119,9 @@ def main(login_successful):
             print_response(f"{red}Invalid option. Please try again.{end}")
     else:
         print_response(f"{red}Login failed. Please try again.{end}")
+        retry = login()
+        if retry[0] == True:
+            main(retry)
 
 login_successful = login()
 main(login_successful)

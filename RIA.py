@@ -3,7 +3,7 @@ RIA  Continuation After EMLII
 Redesigned EMLII-Intelligence Assistant
 """
 
-import engine, time, hashlib, json
+import engine, time, hashlib, json, os
 from getpass import getpass
 
 """Color Codes"""
@@ -30,6 +30,9 @@ try:
 except NameError:
     print(f"{red}Error occurred while loading default model. Switching to default model 3.{end}")
     Default_model = 3
+
+def clear_screen():
+    os.system('cls' if os.name == 'nt' else 'clear')
 
 def print_response(response):
     #print("AI: ", end="", flush=True)
@@ -173,5 +176,6 @@ def main(login_successful):
             login_successful = login()
 
 print("\033[2J\033[H", end="")
+clear_screen()
 login_successful = login()
 main(login_successful)

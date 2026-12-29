@@ -38,3 +38,5 @@ def execute_plugin_command(plugin_name, command, *args):
 
 def list_plugins():
     return plugin_names
+
+execute_plugin_command("filehasher", "hash_file", "example.txt") # Debugging line to test the filehasher plugin with an example file

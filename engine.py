@@ -33,5 +33,15 @@ def use_model(chat, model_number):
     r = ollama.generate(model=selected_model, prompt=chat)
     return f"{r.response}"
 
+def install_model(model_name):
+    if ollama is None:
+        return "Ollama is unavailable. Install the 'ollama' Python package to use models."
+    
+    try:
+        ollama.pull(model_name)
+        return f"Model '{model_name}' installed successfully."
+    except Exception as e:
+        return f"Failed to install model '{model_name}': {str(e)}"
+
 #show_models()
 #print(use_model('Hello, how are you?', 3))

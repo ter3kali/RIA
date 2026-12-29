@@ -1,11 +1,12 @@
 # RIA
 
 RIA is a terminal-based personal assistant written in Python and powered by
-[Ollama](https://ollama.com/). It provides a simple password-protected menu for
-selecting, installing, and chatting with local language models.
+[Ollama](https://ollama.com/). It provides a password-protected menu for
+selecting, installing, and chatting with local language models, plus a simple
+plugin system.
 
-RIA is a continuation of the EMLII assistant concept. Unlike a training-based
-assistant, RIA uses Ollama models and lets you manage them from the terminal.
+RIA continues the EMLII assistant concept with Ollama-based models that can be
+managed directly from the terminal.
 
 ## Features
 
@@ -15,12 +16,13 @@ assistant, RIA uses Ollama models and lets you manage them from the terminal.
 - Persistent default-model setting
 - Ollama model installation from the terminal
 - Password changes at runtime
+- Plugin discovery
 
 ## Prerequisites
 
 - Python 3.8 or newer
 - Ollama installed and running
-- The Ollama Python package
+- The `ollama` and `bcrypt` Python packages
 
 ## Installation
 
@@ -31,10 +33,10 @@ assistant, RIA uses Ollama models and lets you manage them from the terminal.
    cd RIA
    ```
 
-2. Install the Python dependency:
+2. Install the Python dependencies:
 
    ```bash
-   python -m pip install ollama
+   python -m pip install ollama bcrypt
    ```
 
 3. Install Ollama and make sure the Ollama service is running. Then pull at least
@@ -65,7 +67,8 @@ The menu provides these options:
 | `3` | Change the password |
 | `4` | List available Ollama models |
 | `5` | Install a model |
-| `6` | Exit |
+| `6` | List available plugins |
+| `7` | Exit |
 
 Models are identified by their position in Ollama's model list. For example,
 `1` selects the first model displayed by `ollama list`.
@@ -80,7 +83,7 @@ During chat, enter:
 RIA stores local settings in the following files:
 
 - `config.json` contains the numeric default model index.
-- `password.txt` contains the SHA-256 hash of the RIA login password.
+- `password.txt` contains the bcrypt hash of the RIA login password.
 
 The default configuration is:
 
@@ -90,9 +93,9 @@ The default configuration is:
 }
 ```
 
-If `config.json` is missing, RIA creates it with model `1` as the fallback.
-However, Ollama model indices start at `1`, so set the model through RIA's
-menu or update `config.json` to match an installed model.
+If `config.json` is missing, RIA creates it with model `3` as the fallback.
+Ollama model indices start at `1`, so set the model through RIA's menu or update
+`config.json` to match an installed model.
 
 > [!IMPORTANT]
 > `password.txt` is local authentication state, not a secure credential store.
@@ -108,10 +111,20 @@ menu or update `config.json` to match an installed model.
 [3]  Change password
 [4]  Show available models
 [5]  Install model
-[6]  Exit
+[6]  List available plugins
+[7]  Exit
 
 You ❯ 2
 ```
+
+## Plugins
+
+Python files placed in the `plugins/` directory are listed by RIA. The included
+`filehasher` plugin exposes a `hash_file(file_path)` command that returns a
+SHA-256 digest.
+
+RIA also loads the plugin module at startup, so plugins should avoid running
+interactive or sensitive operations when their module is imported.
 
 ## Troubleshooting
 

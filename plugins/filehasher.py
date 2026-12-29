@@ -1,6 +1,8 @@
-import hashlib
+import hashlib, os
 
-COMMAND = "hash"
+COMMAND = "hash_file"
+
+base_path = os.path.dirname(os.path.abspath(__file__)) # Get the absolute path of the current file
 
 def hash_file(file_path):
     """Hashes the contents of a file using SHA-256."""

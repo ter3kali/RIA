@@ -146,7 +146,7 @@ def login():
     password = getpass(f"{light_blue}Password ❯{end} ")
     hashed_password = bcrypt.hashpw(password.encode("utf-8"), bcrypt.gensalt()).decode()
     # Here you can implement your authentication logic
-    if hashed_password == stored_password:
+    if bcrypt.checkpw(password.encode("utf-8"), stored_password.encode("utf-8")):
         val = True
         user = username
         user_val = []

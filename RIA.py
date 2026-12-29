@@ -19,6 +19,7 @@ end = "\033[0m"
 
 os.system("mode con: cols=40 lines=30")
 
+"""Load Default Model"""
 try:
     with open("config.json") as f:
         config = json.load(f)
@@ -33,10 +34,11 @@ except NameError:
     print(f"{red}Error occurred while loading default model. Switching to default model 3.{end}")
     Default_model = 3
 
+"""Utility Functions(Setting terminal size )"""
 def clear_screen():
     os.system('cls' if os.name == 'nt' else 'clear')
 
-
+"""Chat Functions (Thinking Animation and Response Printing)"""
 def thinking_animation(duration=2):
     animation = ["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"]
     end_time = time.time() + duration
@@ -46,7 +48,7 @@ def thinking_animation(duration=2):
             time.sleep(0.1)
     print("\r\033[K", end="", flush=True)  # Clear the line after animation
 
-
+"""Response Printing Function"""
 def print_response(response):
     #print("AI: ", end="", flush=True)
     for char in response:
@@ -73,6 +75,7 @@ def show_banner():
     print_response(f"{bold}{'Redesigned EMLII-Intelligence Assistant'.center(WIDTH)}{end}\n")
     print_response(f"{ash}{'─' * WIDTH}{end}\n")
 
+"""Show Box for Menu Options"""
 def show_box(title, lines):
     clear_screen()
     inner = WIDTH - 2
@@ -83,12 +86,16 @@ def show_box(title, lines):
         print_response(f"{purple}│{end}  {line.ljust(inner - 2)}{purple}│{end}\n")
     print_response(f"{purple}╰{'─' * inner}╯{end}\n")
 
+"""Show Status Messages for Success or Error"""
 def status(message, color, icon):
     print_response(f"\n{color}{icon} {message}{end}\n")
 
+"""Prompt Function for User Input"""
 def prompt(user):
     return f"\n{green}{user}{end} {light_blue}❯{end} "
 
+
+"""Check for Password File and Handle Password Setting"""
 try:
     with open("password.txt") as f:
         stored_password = f.read()
@@ -104,6 +111,7 @@ if stored_password is None:
     status("Password set. Please restart the program.", green, "✔")
     exit()
 
+"""Chatting and Model Management Functions"""
 def chat_with_model(chat, model_number):
     if model_number > 0:
         pass
@@ -115,6 +123,7 @@ def chat_with_model(chat, model_number):
     print(f"\r\033[K\n{purple}{bold}RIA ❯{end} ", end="")
     print_response(response)
 
+"""Change Default Model Function"""
 def change_default_model(new_model_number):
     global Default_model
     Default_model = new_model_number
@@ -123,10 +132,13 @@ def change_default_model(new_model_number):
         json.dump(config, f)
     status(f"Default model changed to Model_{new_model_number}.", green, "✔")
 
+"""Install Model Function"""
 def install(model_name):
     result = engine.install_model(model_name)
     status(result, green if "successfully" in result else red, "✔" if "successfully" in result else "✘")
 
+
+"""User Authentication Functions"""
 def login():
     show_banner()
     username = input(f"\n{light_blue}Username ❯{end} ")
@@ -143,6 +155,7 @@ def login():
     else:
         return [False]
 
+"""Change Password Function"""
 def change_password():
     new_password = getpass(f"\n{light_blue}New password ❯{end} ")
     hashed_new_password = hashlib.sha256(new_password.encode()).hexdigest()
@@ -150,6 +163,8 @@ def change_password():
         f.write(hashed_new_password)
     status("Password changed successfully.", green, "✔")
 
+
+"""Main Function to Handle User Interaction and Menu Navigation"""
 def main(login_successful):
     while True:
         if login_successful[0] == True:

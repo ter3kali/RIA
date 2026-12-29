@@ -6,7 +6,7 @@ plugins = [f for f in os.listdir("plugins") if f.endswith(".py")] # List all Pyt
 
 plugin_names = [os.path.splitext(f)[0] for f in plugins] # Extract the plugin names without the .py extension
 
-print(f"Available Plugins: {', '.join(plugin_names)}")
+#print(f"Available Plugins: {', '.join(plugin_names)}")
 
 def import_plugin(plugin_name):
     """Imports a plugin module by name.
@@ -39,4 +39,4 @@ def execute_plugin_command(plugin_name, command, *args):
 def list_plugins():
     return plugin_names
 
-execute_plugin_command("filehasher", "hash_file", "example.txt") # Debugging line to test the filehasher plugin with an example file
+execute_plugin_command("filehasher", "hash_file", "C:\\Users\\USER\\Desktop\\folders\\RIA\\CODE_PROJECTS.code-workspace") # Debugging line to test the filehasher plugin with an example file

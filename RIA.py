@@ -3,7 +3,7 @@ RIA  Continuation After EMLII
 Redesigned EMLII-Intelligence Assistant
 """
 
-import engine, time, hashlib, json, os
+import engine, time, json, os, bcrypt
 from getpass import getpass
 
 """Color Codes"""
@@ -105,11 +105,12 @@ except FileNotFoundError:
 if stored_password is None:
     show_banner()
     password = getpass(f"\n{light_blue}Set a new password ❯{end} ")
-    hashed_password = hashlib.sha256(password.encode()).hexdigest()
+    hashed_password = bcrypt.hashpw(password.encode("utf-8"), bcrypt.gensalt()).decode()
     with open("password.txt", "w") as f:
         f.write(hashed_password)
     status("Password set. Please restart the program.", green, "✔")
     exit()
+
 
 """Chatting and Model Management Functions"""
 def chat_with_model(chat, model_number):
@@ -143,7 +144,7 @@ def login():
     show_banner()
     username = input(f"\n{light_blue}Username ❯{end} ")
     password = getpass(f"{light_blue}Password ❯{end} ")
-    hashed_password = hashlib.sha256(password.encode()).hexdigest()
+    hashed_password = bcrypt.hashpw(password.encode("utf-8"), bcrypt.gensalt()).decode()
     # Here you can implement your authentication logic
     if hashed_password == stored_password:
         val = True
@@ -158,7 +159,7 @@ def login():
 """Change Password Function"""
 def change_password():
     new_password = getpass(f"\n{light_blue}New password ❯{end} ")
-    hashed_new_password = hashlib.sha256(new_password.encode()).hexdigest()
+    hashed_new_password = bcrypt.hashpw(new_password.encode("utf-8"), bcrypt.gensalt()).decode()
     with open("password.txt", "w") as f:
         f.write(hashed_new_password)
     status("Password changed successfully.", green, "✔")

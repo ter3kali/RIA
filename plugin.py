@@ -1,3 +1,3 @@
 import os
 
-Plugin_dir = os.path.dirname(os.path.abspath(__file__))
+os.makedirs("plugins", exist_ok=True)

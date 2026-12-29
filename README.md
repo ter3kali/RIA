@@ -90,14 +90,14 @@ The default configuration is:
 }
 ```
 
-If `config.json` is missing, RIA creates it with model `3` as the fallback.
+If `config.json` is missing, RIA creates it with model `1` as the fallback.
 However, Ollama model indices start at `1`, so set the model through RIA's
 menu or update `config.json` to match an installed model.
 
 > [!IMPORTANT]
 > `password.txt` is local authentication state, not a secure credential store.
 > Do not commit real passwords or password hashes, and do not expose RIA on an
-> untrusted network. The login compares a SHA-256 hash locally and does not
+> untrusted network. The login compares a bcrypt hash locally and does not
 > provide account or access-control security.
 
 ## Example

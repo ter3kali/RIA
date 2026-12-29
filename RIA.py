@@ -36,6 +36,17 @@ except NameError:
 def clear_screen():
     os.system('cls' if os.name == 'nt' else 'clear')
 
+
+def thinking_animation(duration=2):
+    animation = ["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"]
+    end_time = time.time() + duration
+    while time.time() < end_time:
+        for frame in animation:
+            print(f"\r{ash}thinking... {frame}{end}", end="", flush=True)
+            time.sleep(0.1)
+    print("\r\033[K", end="", flush=True)  # Clear the line after animation
+
+
 def print_response(response):
     #print("AI: ", end="", flush=True)
     for char in response:
@@ -98,7 +109,8 @@ def chat_with_model(chat, model_number):
         pass
     else:
         return 'Invalid model number. Please enter a positive integer.'
-    print(f"{ash}thinking...{end}", end="", flush=True)
+    print(" ")
+    thinking_animation()
     response = engine.use_model(chat, model_number)
     print(f"\r\033[K\n{purple}{bold}RIA ❯{end} ", end="")
     print_response(response)
@@ -110,6 +122,10 @@ def change_default_model(new_model_number):
     with open("config.json", "w") as f:
         json.dump(config, f)
     status(f"Default model changed to Model_{new_model_number}.", green, "✔")
+
+def install(model_name):
+    result = engine.install_model(model_name)
+    status(result, green if "successfully" in result else red, "✔" if "successfully" in result else "✘")
 
 def login():
     show_banner()
@@ -144,7 +160,8 @@ def main(login_successful):
                 "[2]  Start chatting",
                 "[3]  Change password",
                 "[4]  Show available models",
-                "[5]  Exit",
+                "[5]  Install model",
+                "[6]  Exit",
             ])
             options = input(prompt(user))
             if options == "1":
@@ -170,6 +187,9 @@ def main(login_successful):
             elif options == "4":
                 engine.show_models()
             elif options == "5":
+                model_name = input(f"\n{yellow}Model name to install ❯{end} ")
+                install(model_name)
+            elif options == "6":
                 status("Goodbye!", green, "✔")
                 exit()
             else:
@@ -178,7 +198,6 @@ def main(login_successful):
             status("Login failed. Please try again.", red, "✘")
             login_successful = login()
 
-print("\033[2J\033[H", end="")
 clear_screen()
 login_successful = login()
 main(login_successful)

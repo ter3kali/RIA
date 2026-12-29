@@ -92,7 +92,7 @@ def status(message, color, icon):
 
 """Prompt Function for User Input"""
 def prompt(user):
-    return f"\n{green}{user}{end} {light_blue}❯{end} "
+    return f"\n{light_blue}{user}{end} {light_blue}❯{end} "
 
 
 """Check for Password File and Handle Password Setting"""

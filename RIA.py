@@ -100,15 +100,15 @@ try:
     with open("password.txt") as f:
         stored_password = f.read()
 except FileNotFoundError:
-    stored_password = ''
+    stored_password = 'NO_PASSWORD'
 
-if stored_password is '':
+if stored_password is 'NO_PASSWORD':
     show_banner()
     password = getpass(f"\n{light_blue}Set a new password ❯{end} ")
     hashed_password = bcrypt.hashpw(password.encode("utf-8"), bcrypt.gensalt()).decode()
     with open("password.txt", "w") as f:
         f.write(hashed_password)
-    status("Password set. Please restart the program.", green, "✔")
+    status("Password set. Restarting...", green, "✔")
     exit()
 
 

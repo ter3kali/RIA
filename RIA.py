@@ -36,13 +36,13 @@ except NameError:
 
 """Utility Functions(Setting terminal size )"""
 def clear_screen():
-    os.system('cls' if os.name == 'nt' else 'clear')
+    os.system('cls' if os.name == 'nt' else 'clear') # Clear the terminal screen based on the operating system
 
 """Chat Functions (Thinking Animation and Response Printing)"""
 def thinking_animation(duration=2):
     animation = ["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"]
     end_time = time.time() + duration
-    while time.time() < end_time:
+    while time.time() < end_time: # Loop until the specified duration has passed
         for frame in animation:
             print(f"\r{ash}thinking... {frame}{end}", end="", flush=True)
             time.sleep(0.1)

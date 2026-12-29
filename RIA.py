@@ -138,6 +138,12 @@ def install(model_name):
     result = engine.install_model(model_name)
     status(result, green if "successfully" in result else red, "✔" if "successfully" in result else "✘")
 
+def list_available_plugins():
+    plugins = plugin.list_plugins()
+    if plugins:
+        status(f"Available Plugins: {', '.join(plugins)}", green, "✔")
+    else:
+        status("No plugins available.", red, "✘")
 
 """User Authentication Functions"""
 def login():
@@ -177,7 +183,8 @@ def main(login_successful):
                 "[3]  Change password",
                 "[4]  Show available models",
                 "[5]  Install model",
-                "[6]  Exit",
+                "[6]  List available plugins",
+                "[7]  Exit",
             ])
             options = input(prompt(user))
             if options == "1":
@@ -206,6 +213,8 @@ def main(login_successful):
                 model_name = input(f"\n{yellow}Model name to install ❯{end} ")
                 install(model_name)
             elif options == "6":
+                list_available_plugins()
+            elif options == "7":
                 status("Goodbye!", green, "✔")
                 exit()
             else:

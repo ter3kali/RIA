@@ -17,6 +17,12 @@ def import_plugin(plugin_name):
         return None
 
 def execute_plugin_command(plugin_name, command, *args):
+    """Executes a command from a specified plugin.
+    by importing the plugin module and calling the command function with provided arguments.
+    Args:
+        plugin_name (str): The name of the plugin.
+        command (str): The command to execute.
+        *args: Arguments to pass to the command function."""
     plugin_module = import_plugin(plugin_name)
     if plugin_module and hasattr(plugin_module, command):
         func = getattr(plugin_module, command)

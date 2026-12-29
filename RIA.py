@@ -3,7 +3,7 @@ RIA  Continuation After EMLII
 Redesigned EMLII-Intelligence Assistant
 """
 
-import engine, time, json, os, bcrypt
+import engine, time, json, os, bcrypt, plugin
 from getpass import getpass
 
 """Color Codes"""

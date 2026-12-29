@@ -17,6 +17,10 @@ light_blue = "\033[1;34m"
 purple = "\033[1;35m"
 end = "\033[0m"
 
+
+set_terminal_size = lambda: os.system('mode con: cols=80 lines=25') if os.name == 'nt' else os.system('printf "\e[8;25;80t"')
+set_terminal_size()
+
 try:
     with open("config.json") as f:
         config = json.load(f)

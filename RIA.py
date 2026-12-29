@@ -17,7 +17,7 @@ light_blue = "\033[1;34m"
 purple = "\033[1;35m"
 end = "\033[0m"
 
-os.system("mode con: cols=40 lines=50")
+os.system("mode con: cols=40 lines=30")
 
 try:
     with open("config.json") as f:
@@ -40,7 +40,7 @@ def print_response(response):
     #print("AI: ", end="", flush=True)
     for char in response:
         print(char, end="", flush=True)
-        time.sleep(0.07)
+        time.sleep(0.03)
     #print("\n")
 
 """Terminal Design"""
@@ -63,6 +63,7 @@ def show_banner():
     print_response(f"{ash}{'─' * WIDTH}{end}\n")
 
 def show_box(title, lines):
+    clear_screen()
     inner = WIDTH - 2
     print_response(f"\n\n{purple}╭{'─' * inner}╮{end}\n")
     print_response(f"{purple}│{end}{bold}{title.center(inner)}{end}{purple}│{end}\n")

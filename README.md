@@ -1,28 +1,32 @@
 # RIA
 
 RIA is a terminal-based personal assistant written in Python and powered by
-[Ollama](https://ollama.com/). It provides a password-protected menu for
-selecting, installing, and chatting with local language models, plus a simple
-plugin system.
+[Ollama](https://ollama.com/). It provides a password-protected terminal menu,
+local Ollama model selection and chat, model installation, password changes,
+and a small Python plugin loader.
 
-RIA continues the EMLII assistant concept with Ollama-based models that can be
-managed directly from the terminal.
+RIA continues the EMLII assistant concept with local Ollama models managed
+directly from the terminal.
 
 ## Features
 
-- Password-protected terminal interface
-- Interactive chat with locally installed Ollama models
-- Numbered model selection
-- Persistent default-model setting
+- Password-protected terminal login
+- Interactive chat with local Ollama models
+- Numbered model selection from `ollama.list()`
+- Persistent default-model setting in `config.json`
 - Ollama model installation from the terminal
-- Password changes at runtime
-- Plugin discovery
+- Runtime password changes
+- Plugin discovery and command execution through `plugin.py`
+- File hashing and hash-algorithm detection through the included `filehasher`
+  plugin
 
 ## Prerequisites
 
 - Python 3.8 or newer
 - Ollama installed and running
 - The `ollama` and `bcrypt` Python packages
+- A terminal that supports ANSI colors; the current terminal setup uses Windows
+  `mode con:` and `cls` behavior
 
 ## Installation
 
@@ -54,9 +58,9 @@ Start RIA from the repository directory:
 python RIA.py
 ```
 
-On the first launch, RIA prompts you to set a password and then asks you to
-restart the program. On later launches, enter a username and that password to
-access the main menu.
+On the first launch, RIA prompts you to set a password, writes its bcrypt hash
+to `password.txt`, and exits. Restart RIA and enter any username plus that
+password to access the main menu. The username is not stored or checked.
 
 The menu provides these options:
 
@@ -70,13 +74,14 @@ The menu provides these options:
 | `6` | List available plugins |
 | `7` | Exit |
 
-Models are identified by their position in Ollama's model list. For example,
-`1` selects the first model displayed by `ollama list`.
+Models are identified by their position in the list returned by
+`ollama.list()`. For example, `1` selects the first model returned by Ollama.
+The `Show available models` option prints `Model_1`, `Model_2`, and so on.
 
 During chat, enter:
 
 - `q`, `quit`, or `exit` to return to the main menu
-- `cm` or `change model` to choose another model for the session
+- `cm` or `change model` to change the persistent default model
 
 ## Configuration
 
@@ -94,8 +99,9 @@ The default configuration is:
 ```
 
 If `config.json` is missing, RIA creates it with model `3` as the fallback.
-Ollama model indices start at `1`, so set the model through RIA's menu or update
-`config.json` to match an installed model.
+The checked-in configuration currently uses model `1`. Ollama model indices
+start at `1`, so set the model through RIA's menu or update `config.json` to
+match an installed model.
 
 > [!IMPORTANT]
 > `password.txt` is local authentication state, not a secure credential store.
@@ -117,14 +123,50 @@ Ollama model indices start at `1`, so set the model through RIA's menu or update
 You ❯ 2
 ```
 
+## Project Structure
+
+| File | Purpose |
+| --- | --- |
+| `RIA.py` | Terminal UI, login, menu, chat, password, and model settings |
+| `engine.py` | Ollama package wrapper for listing, generating, and pulling models |
+| `plugin.py` | Plugin discovery, import, command execution, and metadata loading |
+| `plugins/filehasher.py` | File hashing and hash-algorithm detection |
+| `plugins/filehasher.json` | Command descriptions for the filehasher plugin |
+| `config.json` | Persistent default model number |
+| `password.txt` | Local bcrypt password hash |
+
+RIA reads configuration and password files from the current working directory,
+so start it from the repository directory as shown in Usage.
+
 ## Plugins
 
-Python files placed in the `plugins/` directory are listed by RIA. The included
-`filehasher` plugin exposes a `hash_file(file_path)` command that returns a
-SHA-256 digest.
+Python files placed in `plugins/` are discovered by `plugin.list_plugins()`.
+Plugin files whose names begin with `_` are skipped. The included `filehasher`
+plugin provides:
 
-RIA also loads the plugin module at startup, so plugins should avoid running
-interactive or sensitive operations when their module is imported.
+```python
+from plugin import execute_plugin_command
+
+digest = execute_plugin_command("filehasher", "hash_file", "example.txt")
+algorithm_matches = execute_plugin_command(
+    "filehasher", "detect_hash", digest, "example.txt"
+)
+```
+
+`hash_file(path, algorithm="sha256")` returns a hexadecimal digest.
+`detect_hash(hash_value, path=None)` returns candidate algorithms by hash
+length. If `path` is supplied, it returns only algorithms that reproduce the
+given hash for that file.
+
+Plugin command execution imports the plugin when the command is requested.
+Only normal functions defined by that plugin can be executed; private functions
+and functions imported from another module are rejected. Plugin metadata is
+read from `plugins/<plugin_name>.json` by `plugin.plugin_properties()`.
+
+The RIA menu's plugin option is intended to list plugin names, but its current
+call path passes `None` to `show_box()` after `list_available_plugins()` prints
+the status message. This can raise a `TypeError`; it does not expose an
+interactive plugin-command runner.
 
 ## Troubleshooting
 
@@ -142,6 +184,17 @@ ollama list
 
 Choose a model number from the `Show available models` menu. Model numbers
 correspond to the models currently returned by Ollama.
+
+### Ollama Python package errors
+
+`engine.py` handles a missing `ollama` package by returning an availability
+message. Confirm the package is installed in the same Python environment used
+to start RIA:
+
+```bash
+python -m pip show ollama
+python -m pip install ollama
+```
 
 ### Reset the login
 

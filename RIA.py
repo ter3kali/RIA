@@ -208,12 +208,12 @@ def main(login_successful):
             elif options == "3":
                 change_password()
             elif options == "4":
-                engine.show_models()
+                show_box("Models", engine.show_models())
             elif options == "5":
                 model_name = input(f"\n{yellow}Model name to install ❯{end} ")
                 install(model_name)
             elif options == "6":
-                list_available_plugins()
+                show_box("Plugins", list_available_plugins())
             elif options == "7":
                 status("Goodbye!", green, "✔")
                 exit()

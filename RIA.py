@@ -183,7 +183,7 @@ def main(login_successful):
                 "[3]  Change password",
                 "[4]  Show available models",
                 "[5]  Install model",
-                "[6]  List available plugins",
+                "[6]  Plugin options",
                 "[7]  Exit",
             ])
             options = input(prompt(user))
@@ -213,7 +213,23 @@ def main(login_successful):
                 model_name = input(f"\n{yellow}Model name to install ❯{end} ")
                 install(model_name)
             elif options == "6":
-                show_box("Plugins", list_available_plugins())
+                show_box("Plugins", [
+                    "[1] List Available Plugins",
+                    "[2] Plugin Properties",
+                    "[3] Execute Plugin"
+                ])
+                plugin_options = input(prompt(user))
+                if plugin_options == '1':
+                    show_box("Available_Plugins", list_available_plugins())
+                elif plugin_options == '2':
+                    show_box("Available_Plugins", list_available_plugins())
+                    selected_plugin = input("Enter Plugin name: ").lower()
+                    plugin.plugin_properties(selected_plugin)
+                elif plugin_options == '3':
+                    plugin_name = input("Enter plugin name: ").lower()
+                    command = input("Enter Plugin Command: ").lower()
+                    dependancy = input("Enter Dependency: ")
+                    plugin.execute_plugin_command(plugin_name, command, dependancy)
             elif options == "7":
                 status("Goodbye!", green, "✔")
                 exit()

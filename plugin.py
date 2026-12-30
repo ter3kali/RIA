@@ -4,7 +4,7 @@ os.makedirs("plugins", exist_ok=True)
 
 plugins = [f for f in os.listdir("plugins") if f.endswith(".py")] # List all Python files in the plugins directory
 
-plugin_names = [os.path.splitext(f)[0] for f in plugins] # Extract the plugin names without the .py extension
+plugin_names = ', '.join([os.path.splitext(f)[0] for f in plugins]) # Extract the plugin names without the .py extension
 
 #print(f"Available Plugins: {', '.join(plugin_names)}")
 
@@ -38,5 +38,5 @@ def execute_plugin_command(plugin_name, command, *args):
 
 def list_plugins():
     return plugin_names
-
+list_plugins()
 execute_plugin_command("filehasher", "hash_file", "C:\\Users\\USER\\Desktop\\folders\\RIA\\CODE_PROJECTS.code-workspace") # Debugging line to test the filehasher plugin with an example file

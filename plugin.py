@@ -40,8 +40,12 @@ def list_plugins():
     )
 
 def plugin_properties(plugin_name):
-    with open(plugin_name+'.json') as plread:
-        plread.read()
+    try:
+        with open('plugins/'+plugin_name+'.json', 'r') as plread:
+            plugin_data = json.load(plread)
+        return plugin_data
+    except FileNotFoundError:
+        return {"Commands": {}}
 
 # Define a function that loads one plugin
 def import_plugin(plugin_name):
@@ -116,3 +120,4 @@ if __name__ == "__main__":
     test_file = r"C:\Users\USER\Desktop\folders\RIA\CODE_PROJECTS.code-workspace"
     # Run filehasher's hash_file on that file and print the result
     print(execute_plugin_command("filehasher", "hash_file", test_file))
+    print(plugin_properties("filehasher"))

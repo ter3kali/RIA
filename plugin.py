@@ -118,6 +118,7 @@ if __name__ == "__main__":
     print("Available plugins:", ", ".join(list_plugins()) or "none")
     # The file to test with (r"" keeps the backslashes as they are)
     test_file = r"C:\Users\USER\Desktop\folders\RIA\CODE_PROJECTS.code-workspace"
+    hash_ = "b4e1058b70d5a4ec114aaf9004d88712eb04c73404ad5febc10cefc936c4f800"
     # Run filehasher's hash_file on that file and print the result
-    print(execute_plugin_command("filehasher", "hash_file", test_file))
+    print(execute_plugin_command("filehasher", "detect_hash", hash_))
     print(plugin_properties("filehasher"))

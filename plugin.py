@@ -8,10 +8,7 @@ function from them by giving the plugin name and the function name.
 import importlib
 # inspect lets us check what kind of object something is
 import inspect
-# os handles folders and file paths
-import os
-# sys gives access to the list of places Python searches for imports
-import sys
+import sys, os, json
 
 # Get the full path of the folder that contains this script
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -42,6 +39,9 @@ def list_plugins():
     # End of the sorted() call
     )
 
+def plugin_properties(plugin_name):
+    with open(plugin_name+'.json') as plread:
+        plread.read()
 
 # Define a function that loads one plugin
 def import_plugin(plugin_name):

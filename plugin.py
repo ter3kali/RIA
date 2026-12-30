@@ -43,7 +43,7 @@ def plugin_properties(plugin_name):
     try:
         with open('plugins/'+plugin_name+'.json', 'r') as plread:
             plugin_data = json.load(plread)
-        return plugin_data
+        return plugin_data["Commands"]
     except FileNotFoundError:
         return {"Commands": {}}
 

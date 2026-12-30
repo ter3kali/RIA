@@ -1,3 +1,3 @@
 {
-    "Commands": ["hash_file", "detect_hash"] 
+    "Commands": {"hash_file":"Hash specified file", "detect_hash":"Detech file hash algorithm"}
 }

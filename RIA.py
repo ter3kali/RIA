@@ -61,12 +61,12 @@ WIDTH = 40
 
 def show_banner():
     logo = [
-        "██████╗ ██╗ █████╗ ██████╗",
-        "██╔══██╗██║██╔══██╗╚════██╗",
-        "██████╔╝██║███████║ █████╔╝",
-        "██╔══██╗██║██╔══██║██╔═══╝",
-        "██║  ██║██║██║  ██║███████╗",
-        "╚═╝  ╚═╝╚═╝╚═╝  ╚═╝╚══════╝",
+        "██████╗ ██╗ █████╗ ",
+        "██╔══██╗██║██╔══██╗",
+        "██████╔╝██║███████║",
+        "██╔══██╗██║██╔══██║",
+        "██║  ██║██║██║  ██║",
+        "╚═╝  ╚═╝╚═╝╚═╝  ╚═╝",
     ]
     print()
     for line in logo:
@@ -102,7 +102,7 @@ try:
 except FileNotFoundError:
     stored_password = 'NO_PASSWORD'
 
-if stored_password is 'NO_PASSWORD':
+if stored_password == 'NO_PASSWORD':
     show_banner()
     password = getpass(f"\n{light_blue}Set a new password ❯{end} ")
     hashed_password = bcrypt.hashpw(password.encode("utf-8"), bcrypt.gensalt()).decode()

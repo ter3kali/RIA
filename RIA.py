@@ -228,8 +228,8 @@ def main(login_successful):
                 elif plugin_options == '3':
                     plugin_name = input("Enter plugin name: ").lower()
                     command = input("Enter Plugin Command: ").lower()
-                    dependancy = input("Enter Dependency: ")
-                    plugin.execute_plugin_command(plugin_name, command, dependancy)
+                    function_argument = input("Enter the command argument: ")
+                    plugin.execute_plugin_command(plugin_name, command, function_argument)
             elif options == "7":
                 status("Goodbye!", green, "✔")
                 exit()
